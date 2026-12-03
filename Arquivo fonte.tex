@@ -1,0 +1,845 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% PACOTES
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+
+% CONFIGURAÇÕES DA PÁGINA
+\geometry{
+    left=3cm,
+    top=3cm,
+    right=2cm,
+    bottom=2cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+
+% CONFIGURAÇÃO DE LINKS
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% CONFIGURAÇÃO DO CÓDIGO PYTHON
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true,
+    frame=single,
+    showstringspaces=false,
+    tabsize=4
+}
+
+\begin{document}
+
+% ==========================================
+% CAPA/FOLHA DE ROSTO
+% ==========================================
+
+\begin{titlepage}
+    \begin{center}
+
+        \textbf{CERES - UFRN}
+
+        \vspace{0.5cm}
+
+        \textbf{Algoritmo e Lógica de Programação}
+
+        \vfill
+
+        \textbf{Mário Íkaro Araújo Monteiro}
+
+        \vfill
+
+        \textbf{\MakeUppercase{Sistema de Gerenciamento de Ingressos de Cinema}}
+
+        \vfill
+
+        2026
+
+    \end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Resumo}
+\addcontentsline{toc}{chapter}{Resumo}
+
+Este trabalho apresenta o desenvolvimento de um sistema
+de gerenciamento de ingressos de cinema utilizando a
+linguagem de programação Python.
+
+O projeto tem como finalidade simular o funcionamento
+básico de uma bilheteria de cinema, permitindo a
+visualização de sessões disponíveis, a consulta do
+mapa de assentos, a venda de ingressos e a geração
+de relatórios de ocupação das salas.
+
+O sistema trabalha com três sessões de filmes,
+disponibilizadas em diferentes horários e com valores
+específicos para os ingressos. Cada sessão possui
+uma capacidade de 25 assentos, organizados em uma
+matriz de cinco linhas e cinco colunas.
+
+A aplicação também implementa a diferenciação entre
+ingressos inteiros e meia-entrada, realizando o
+cálculo automático do valor a ser pago pelo cliente.
+
+Para a construção do projeto foram utilizados
+conceitos fundamentais de programação, como
+variáveis, dicionários, listas, matrizes, estruturas
+condicionais, estruturas de repetição e funções.
+
+Como resultado, foi desenvolvido um sistema simples
+e interativo, capaz de controlar a ocupação dos
+assentos e apresentar informações sobre a
+disponibilidade das sessões.
+
+\textbf{Palavras-chave:} Python. Sistema de cinema.
+Ingressos. Estruturas de dados. Programação.
+
+% ==========================================
+% SUMÁRIO
+% ==========================================
+
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+% ==========================================
+% 1 INTRODUÇÃO
+% ==========================================
+
+\chapter{Introdução}
+
+A tecnologia da informação desempenha um papel
+importante na automatização de atividades presentes
+no cotidiano das organizações. No setor de
+entretenimento, sistemas informatizados permitem
+organizar processos de atendimento, controlar
+reservas e facilitar a comercialização de produtos
+e serviços.
+
+Nesse contexto, o presente projeto consiste no
+desenvolvimento de um sistema de gerenciamento de
+ingressos de cinema utilizando a linguagem Python.
+
+A proposta é desenvolver uma aplicação executada
+em terminal, na qual o usuário pode consultar
+sessões de filmes, visualizar os assentos
+disponíveis, realizar vendas de ingressos e
+consultar relatórios de ocupação.
+
+O sistema apresenta três sessões:
+
+\begin{itemize}
+    \item 14:00 -- Bee Movie;
+    \item 18:00 -- Vingadores;
+    \item 21:00 -- Sharknado.
+\end{itemize}
+
+Cada sessão possui 25 assentos, distribuídos em
+uma estrutura matricial de cinco linhas e cinco
+colunas.
+
+Os assentos são inicialmente identificados pela
+letra L, representando lugares livres. Após a
+realização de uma venda, o assento selecionado
+passa a ser identificado pela letra O,
+representando um lugar ocupado.
+
+\section{Objetivo geral}
+
+Desenvolver um sistema de gerenciamento de
+ingressos de cinema utilizando Python, permitindo
+controlar a disponibilidade dos assentos,
+realizar vendas e gerar relatórios de ocupação
+das sessões.
+
+\section{Objetivos específicos}
+
+\begin{itemize}
+
+    \item Implementar o cadastro inicial das
+    sessões de cinema;
+
+    \item Organizar os assentos por meio de
+    matrizes;
+
+    \item Permitir a visualização dos assentos
+    livres e ocupados;
+
+    \item Implementar a venda de ingressos;
+
+    \item Diferenciar os valores de ingressos
+    inteiros e de meia-entrada;
+
+    \item Impedir a venda de assentos que já
+    estejam ocupados;
+
+    \item Desenvolver um relatório com os
+    percentuais de ocupação das sessões.
+
+\end{itemize}
+
+% ==========================================
+% 2 METODOLOGIA
+% ==========================================
+
+\chapter{Metodologia}
+
+O desenvolvimento do projeto foi realizado
+utilizando a linguagem de programação Python,
+com foco na aplicação prática dos conceitos
+fundamentais de lógica de programação.
+
+A metodologia adotada foi baseada na divisão
+do sistema em funcionalidades independentes,
+facilitando a organização e a compreensão
+do código.
+
+Inicialmente, foram definidos os dados das
+sessões, incluindo horários, filmes, preços
+e disponibilidade dos assentos.
+
+Em seguida, foram desenvolvidas funções
+específicas para executar as principais
+operações do sistema.
+
+\section{Tecnologia utilizada}
+
+A principal tecnologia utilizada foi a
+linguagem Python, escolhida por apresentar
+uma sintaxe simples e permitir a implementação
+de estruturas de dados e funções de maneira
+objetiva.
+
+O sistema utiliza entrada e saída de dados
+pelo terminal, por meio das funções
+\texttt{input()} e \texttt{print()}.
+
+\section{Etapas de desenvolvimento}
+
+O desenvolvimento foi dividido nas seguintes
+etapas:
+
+\begin{enumerate}
+
+    \item Definição das sessões e dos preços
+    dos ingressos;
+
+    \item Criação das matrizes de assentos;
+
+    \item Implementação da visualização do
+    mapa de assentos;
+
+    \item Desenvolvimento da funcionalidade
+    de venda de ingressos;
+
+    \item Implementação das validações de
+    horários, assentos e tipos de ingresso;
+
+    \item Criação do relatório de ocupação;
+
+    \item Desenvolvimento do menu principal
+    para interação com o usuário.
+
+\end{enumerate}
+
+% ==========================================
+% 3 MODELAGEM DE DADOS
+% ==========================================
+
+\chapter{Modelagem de Dados}
+
+A modelagem de dados foi realizada utilizando
+estruturas nativas da linguagem Python,
+principalmente dicionários e listas.
+
+Essas estruturas permitem organizar as
+informações das sessões e controlar a
+disponibilidade dos assentos.
+
+\section{Estrutura das sessões}
+
+O sistema utiliza um dicionário chamado
+\texttt{sessoes}, responsável por armazenar
+as informações de cada sessão.
+
+Cada horário funciona como uma chave do
+dicionário e possui três informações principais:
+
+\begin{itemize}
+
+    \item Filme: nome do filme exibido;
+
+    \item Preço: valor do ingresso inteiro;
+
+    \item Assentos: matriz responsável por
+    representar a disponibilidade dos lugares.
+
+\end{itemize}
+
+A estrutura pode ser representada
+conceitualmente da seguinte maneira:
+
+\begin{lstlisting}
+sessoes = {
+    "14:00": {
+        "filme": "Bee Movie",
+        "preco": 20,
+        "assentos": matriz_5x5
+    },
+
+    "18:00": {
+        "filme": "Vingadores",
+        "preco": 25,
+        "assentos": matriz_5x5
+    },
+
+    "21:00": {
+        "filme": "Sharknado",
+        "preco": 30,
+        "assentos": matriz_5x5
+    }
+}
+\end{lstlisting}
+
+\section{Modelagem dos assentos}
+
+Os assentos são representados por uma
+matriz bidimensional de cinco linhas
+e cinco colunas.
+
+Cada posição representa um lugar
+disponível na sala de cinema.
+
+São utilizados dois caracteres:
+
+\begin{itemize}
+
+    \item L: assento livre;
+
+    \item O: assento ocupado.
+
+\end{itemize}
+
+A capacidade total de cada sessão
+é calculada por:
+
+\[
+C = L \times C_o
+\]
+
+Onde:
+
+\begin{itemize}
+
+    \item L representa a quantidade de linhas;
+
+    \item $C_o$ representa a quantidade de colunas.
+
+\end{itemize}
+
+Portanto:
+
+\[
+C = 5 \times 5 = 25
+\]
+
+Considerando as três sessões, a capacidade
+total do cinema é:
+
+\[
+C_T = 3 \times 25 = 75
+\]
+
+\section{Estrutura geral dos dados}
+
+Além do dicionário de sessões, o código
+apresenta um dicionário chamado
+\texttt{cinema}, contendo os campos
+\texttt{sessoes} e \texttt{ingressos}.
+
+Entretanto, na implementação apresentada,
+o controle efetivo das sessões ocorre
+diretamente pelo dicionário \texttt{sessoes}.
+
+A lista \texttt{ingressos} também não é
+utilizada para armazenar as vendas realizadas.
+
+Dessa forma, o controle atual da ocupação
+é realizado diretamente pela alteração
+dos valores presentes nas matrizes de
+assentos.
+
+% ==========================================
+% 4 DESENVOLVIMENTO
+% ==========================================
+
+\chapter{Desenvolvimento}
+
+O sistema foi desenvolvido por meio de
+funções responsáveis por executar
+operações específicas.
+
+Essa organização permite separar as
+responsabilidades de cada funcionalidade,
+facilitando a manutenção e a compreensão
+do programa.
+
+\section{Inicialização do sistema}
+
+Na etapa inicial, são definidos os dados
+das sessões disponíveis.
+
+Cada sessão recebe um horário, um filme,
+um preço e uma matriz de assentos
+inicialmente preenchida com a letra L.
+
+O trecho abaixo representa a criação
+da matriz:
+
+\begin{lstlisting}
+"assentos": [
+    ["L" for _ in range(5)]
+    for _ in range(5)
+]
+\end{lstlisting}
+
+Esse comando utiliza compreensão de
+listas para criar uma matriz de cinco
+linhas e cinco colunas.
+
+\section{Visualização do mapa de assentos}
+
+A função \texttt{mapa(sessao)} permite
+visualizar a situação dos assentos de
+uma sessão específica.
+
+O sistema percorre as linhas da matriz
+e apresenta os caracteres armazenados
+em cada posição.
+
+A visualização permite identificar
+rapidamente quais lugares estão livres
+e quais já foram ocupados.
+
+\section{Venda de ingressos}
+
+A função \texttt{vender\_ingresso()}
+é responsável pelo processo de venda.
+
+Inicialmente, o programa apresenta
+as sessões disponíveis e solicita
+que o usuário escolha um horário.
+
+Caso o horário informado não exista,
+o sistema apresenta uma mensagem
+de sessão inválida.
+
+Depois da escolha, o mapa de assentos
+é apresentado e o usuário informa
+a linha e a coluna desejadas.
+
+O sistema converte os valores
+informados para índices da matriz,
+subtraindo uma unidade de cada posição,
+pois os índices em Python começam
+em zero.
+
+\section{Validação dos assentos}
+
+Antes de efetuar a venda, o programa
+verifica se a linha e a coluna estão
+dentro dos limites permitidos.
+
+A condição utilizada é:
+
+\begin{lstlisting}
+if not (0 <= linha < 5 and
+        0 <= coluna < 5):
+    print("Assento inválido!")
+    return
+\end{lstlisting}
+
+Em seguida, verifica se o assento
+selecionado já está ocupado.
+
+Caso esteja, a venda é interrompida
+e uma mensagem é apresentada.
+
+Essa validação evita que duas vendas
+sejam realizadas para o mesmo lugar.
+
+\section{Cálculo do valor do ingresso}
+
+O sistema oferece duas modalidades
+de ingresso: inteira e meia-entrada.
+
+O valor é calculado de acordo com
+o preço definido para cada sessão.
+
+Para ingressos inteiros:
+
+\[
+P_i = P
+\]
+
+Para ingressos de meia-entrada:
+
+\[
+P_m = \frac{P}{2}
+\]
+
+Onde:
+
+\begin{itemize}
+
+    \item $P_i$ representa o preço
+    da entrada inteira;
+
+    \item $P_m$ representa o preço
+    da meia-entrada;
+
+    \item $P$ representa o preço
+    original da sessão.
+
+\end{itemize}
+
+Os preços definidos no sistema são:
+
+\begin{table}[H]
+\centering
+\caption{Preços dos ingressos por sessão}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Horário} &
+\textbf{Filme} &
+\textbf{Preço} \\
+\hline
+14:00 & Bee Movie & R\$ 20,00 \\
+\hline
+18:00 & Vingadores & R\$ 25,00 \\
+\hline
+21:00 & Sharknado & R\$ 30,00 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Relatório de ocupação}
+
+A função \texttt{relatorio()} apresenta
+informações sobre a quantidade de
+assentos ocupados e disponíveis em
+cada sessão.
+
+Para calcular os assentos ocupados,
+o sistema percorre todas as linhas
+da matriz e contabiliza as ocorrências
+do caractere O.
+
+A porcentagem de ocupação é calculada
+pela seguinte fórmula:
+
+\[
+O = \frac{A_o}{C} \times 100
+\]
+
+Onde:
+
+\begin{itemize}
+
+    \item $O$ representa o percentual
+    de ocupação;
+
+    \item $A_o$ representa a quantidade
+    de assentos ocupados;
+
+    \item $C$ representa a capacidade
+    total da sessão.
+
+\end{itemize}
+
+Considerando uma sessão com dez
+assentos ocupados:
+
+\[
+O = \frac{10}{25} \times 100
+\]
+
+\[
+O = 40\%
+\]
+
+Assim, o sistema consegue apresentar
+o percentual de ocupação de cada
+sessão.
+
+\section{Menu principal}
+
+O menu principal utiliza uma estrutura
+de repetição \texttt{while True},
+permitindo que o usuário execute
+diversas operações sem precisar
+reiniciar o programa.
+
+As opções disponíveis são:
+
+\begin{enumerate}
+
+    \item Visualizar assentos;
+
+    \item Vender ingresso;
+
+    \item Relatório de ocupação;
+
+    \item Sair do sistema.
+
+\end{enumerate}
+
+As escolhas são verificadas por meio
+de estruturas condicionais
+\texttt{if}, \texttt{elif} e
+\texttt{else}.
+
+Quando o usuário escolhe a opção
+quatro, o comando \texttt{break}
+encerra a execução do programa.
+
+% ==========================================
+% 5 RESULTADOS E DISCUSSÃO
+% ==========================================
+
+\chapter{Resultados e Discussão}
+
+O desenvolvimento do projeto resultou
+em um sistema funcional de gerenciamento
+básico de sessões de cinema, utilizando
+estruturas simples da linguagem Python.
+
+A aplicação permite realizar operações
+importantes para o funcionamento de
+uma bilheteria, como consultar a
+disponibilidade de assentos e efetuar
+vendas.
+
+\section{Resultados obtidos}
+
+Entre os principais resultados
+alcançados, destacam-se:
+
+\begin{itemize}
+
+    \item Organização de três sessões
+    de cinema;
+
+    \item Controle de 25 assentos
+    por sessão;
+
+    \item Capacidade total de 75
+    lugares;
+
+    \item Identificação dos assentos
+    livres e ocupados;
+
+    \item Cálculo automático dos
+    preços dos ingressos;
+
+    \item Validação da disponibilidade
+    dos assentos;
+
+    \item Geração de relatórios
+    percentuais de ocupação.
+
+\end{itemize}
+
+\section{Análise das funcionalidades}
+
+A funcionalidade de visualização
+dos assentos permite ao usuário
+consultar a disponibilidade dos
+lugares antes de realizar uma venda.
+
+O processo de venda demonstra a
+aplicação de estruturas condicionais
+e operações com matrizes, além de
+permitir a diferenciação entre
+ingressos inteiros e meia-entrada.
+
+O relatório de ocupação possibilita
+acompanhar a utilização da capacidade
+de cada sessão, oferecendo informações
+que podem auxiliar na análise da
+demanda pelos filmes.
+
+\section{Limitações identificadas}
+
+Apesar de atender aos objetivos
+principais, o sistema apresenta
+algumas limitações que podem ser
+consideradas em futuras melhorias.
+
+A primeira limitação é a ausência
+de armazenamento permanente.
+Como os dados permanecem apenas
+na memória durante a execução,
+as informações são perdidas quando
+o programa é encerrado.
+
+Outra limitação é que a lista
+\texttt{ingressos} não é utilizada
+para registrar as vendas.
+Consequentemente, o sistema não
+mantém um histórico individual
+das transações realizadas.
+
+Também não existe uma funcionalidade
+para cancelar vendas ou liberar
+assentos anteriormente ocupados.
+
+Além disso, a entrada de linha e
+coluna utiliza conversão direta
+para números inteiros. Caso o
+usuário informe um texto em vez
+de um número, o programa poderá
+apresentar um erro de execução.
+
+\section{Possibilidades de melhoria}
+
+Como evolução do projeto, podem
+ser implementadas as seguintes
+funcionalidades:
+
+\begin{itemize}
+
+    \item Armazenamento de dados
+    em arquivos ou banco de dados;
+
+    \item Registro individual de
+    cada ingresso vendido;
+
+    \item Geração de relatórios
+    financeiros;
+
+    \item Cancelamento de vendas;
+
+    \item Validação de entradas
+    não numéricas;
+
+    \item Interface gráfica para
+    facilitar a utilização;
+
+    \item Cadastro de novos filmes
+    e sessões;
+
+    \item Identificação dos clientes
+    e emissão de comprovantes.
+
+\end{itemize}
+
+Essas melhorias permitiriam
+transformar o projeto inicial
+em uma aplicação mais completa,
+aproximando-o de um sistema
+utilizado comercialmente.
+
+% ==========================================
+% 6 CONCLUSÃO
+% ==========================================
+
+\chapter{Conclusão}
+
+O desenvolvimento do Sistema de
+Gerenciamento de Ingressos de Cinema
+permitiu aplicar, de maneira prática,
+diversos conceitos fundamentais
+da programação utilizando a
+linguagem Python.
+
+Durante a implementação, foram
+utilizados dicionários, listas,
+matrizes, funções, estruturas
+condicionais e estruturas de
+repetição.
+
+O projeto alcançou seu objetivo
+principal ao permitir a organização
+das sessões, a visualização dos
+assentos, a realização de vendas
+e o acompanhamento dos percentuais
+de ocupação.
+
+A utilização de matrizes possibilitou
+representar os assentos de maneira
+simples e eficiente, enquanto os
+dicionários facilitaram a organização
+das informações referentes aos
+filmes, horários e preços.
+
+A implementação também demonstrou
+a importância das validações durante
+a execução de um programa, evitando
+operações inválidas e impedindo
+a comercialização de assentos
+já ocupados.
+
+Entretanto, foram identificadas
+limitações relacionadas ao
+armazenamento dos dados e ao
+registro das vendas, indicando
+possibilidades de evolução.
+
+Conclui-se que o projeto cumpriu
+sua finalidade como aplicação
+prática dos fundamentos da
+programação, oferecendo uma base
+para o desenvolvimento de sistemas
+mais completos de gerenciamento
+de cinemas.
+
+% ==========================================
+% REFERÊNCIAS
+% ==========================================
+
+\chapter*{Referências}
+\addcontentsline{toc}{chapter}{Referências}
+
+PYTHON SOFTWARE FOUNDATION.
+\textbf{Python Documentation}.
+Disponível em:
+\url{https://docs.python.org/3/}.
+
+Acesso em: 3 dez. 2026.
+
+\end{document}
+
+
+\begin{document}
+
+
+
+\maketitle
+
+
+\end{document}
